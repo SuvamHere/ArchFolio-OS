@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════
+   MOBILE OVERLAY — shown on small screens
+   Desktop still renders underneath (scaled)
+════════════════════════════════════════════════ */
+#mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg-void);
+  z-index: 99999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  padding: var(--sp-8);
+  text-align: center;
+  font-family: var(--font-ui);
+}
+
+#mobile-overlay.show { display: flex; }
+
+.mob-arch-logo {
+  font-size: 48px;
+  filter: drop-shadow(0 0 24px var(--arch-blue-glow));
+}
+
+.mob-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.mob-title span { color: var(--arch-blue); }
+
+.mob-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.mob-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 320px;
+  margin-top: var(--sp-2);
+}
+
+.mob-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  text-decoration: none;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.mob-card:hover { border-color: var(--arch-blue); background: var(--arch-blue-subtle); }
+.mob-card-icon { font-size: 24px; flex-shrink: 0; }
+.mob-card-text { text-align: left; }
+.mob-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.mob-card-url { font-size: 10px; color: var(--arch-blue); font-family: var(--font-mono); margin-top: 2px; }
+
+.mob-peek-btn {
+  margin-top: var(--sp-2);
+  background: none;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 8px var(--sp-4);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.mob-peek-btn:hover { border-color: var(--arch-blue); color: var(--text-primary); }
+
+/* Scale desktop for peeking on mobile */
+body.mobile-peek #mobile-overlay { display: none !important; }
+body.mobile-peek #desktop-wrapper {
+  transform-origin: top left;
+}
+
+/* ── Responsive: tablet range gets scaled desktop ── */
+@media (max-width: 900px) and (min-width: 601px) {
+  #desktop-area .window { min-width: 260px; }
+  .desktop-icons { display: none; }
+}

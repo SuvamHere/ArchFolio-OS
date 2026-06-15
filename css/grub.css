@@ -1,0 +1,63 @@
+#grub-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  z-index: 1000;
+}
+
+.grub-header {
+  text-align: center;
+}
+
+.grub-title {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--sp-2);
+}
+
+.grub-subtitle {
+  font-size: 10px;
+  color: #555;
+}
+
+.grub-menu {
+  border: 1px solid #333;
+  padding: var(--sp-2) 0;
+  min-width: 380px;
+}
+
+.grub-entry {
+  padding: 3px var(--sp-4);
+  font-size: 12px;
+  color: #aaa;
+  cursor: pointer;
+  transition: none;
+  user-select: none;
+}
+
+.grub-entry.selected {
+  background: var(--arch-blue);
+  color: #fff;
+}
+
+.grub-footer {
+  text-align: center;
+  font-size: 10px;
+  color: #444;
+  line-height: 2;
+}
+
+.grub-countdown {
+  color: #666;
+  font-size: 10px;
+  margin-top: var(--sp-4);
+}
+
+#grub-screen.hidden { display: none; }

@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Arch brand colors */
+  --arch-blue: #1793D1;
+  --arch-blue-dim: #1167A0;
+  --arch-blue-glow: rgba(23, 147, 209, 0.35);
+  --arch-blue-subtle: rgba(23, 147, 209, 0.08);
+
+  /* Base surfaces */
+  --bg-void: #080C10;
+  --bg-deep: #0D1117;
+  --bg-surface: #111820;
+  --bg-raised: #161E28;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(13, 17, 23, 0.55);
+  --glass-bg-light: rgba(22, 30, 40, 0.65);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-border: rgba(23, 147, 209, 0.18);
+  --glass-border-hover: rgba(23, 147, 209, 0.4);
+  --glass-shine: rgba(255,255,255,0.04);
+
+  /* Text */
+  --text-primary: #CDD6F4;
+  --text-secondary: #A6B0CF;
+  --text-muted: #4E5668;
+  --text-accent: #1793D1;
+
+  /* Status colors */
+  --ok-green: #A6E3A1;
+  --warn-yellow: #F9E2AF;
+  --err-red: #F38BA8;
+  --info-teal: #89DCEB;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+
+  /* Transitions */
+  --t-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-mid: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Window */
+  --titlebar-h: 36px;
+  --topbar-h: 28px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--arch-blue-glow);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--arch-blue); }

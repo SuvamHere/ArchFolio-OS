@@ -1,0 +1,215 @@
+/* ═══════════════════════════════════════════════
+   INTERACTIONS & EASTER EGGS
+════════════════════════════════════════════════ */
+
+/* Ripple effect on buttons */
+.ripple-host { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(23,147,209,0.25);
+  transform: scale(0);
+  animation: rippleOut 500ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleOut {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Coming Soon badge */
+.cs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warn-yellow);
+  background: rgba(249,226,175,0.1);
+  border: 1px solid rgba(249,226,175,0.2);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Tooltip */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-raised);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-size: 10px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+  z-index: 9999;
+  font-family: var(--font-mono);
+}
+[data-tip]:hover::after { opacity: 1; }
+
+/* Konami / easter egg flash */
+.easter-egg-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--arch-blue);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99998;
+  animation: eggFlash 600ms ease forwards;
+}
+@keyframes eggFlash {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.15; }
+  100% { opacity: 0; }
+}
+
+/* Terminal welcome typing cursor */
+.t-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: var(--arch-blue);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Tray hover popups */
+.tray-popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  min-width: 200px;
+  z-index: 700;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: ctxAppear 120ms ease both;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.tray-popup-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  gap: var(--sp-4);
+}
+.tray-popup-label { color: var(--text-muted); }
+.tray-popup-val { color: var(--text-primary); font-weight: 500; }
+
+/* Volume/brightness slider in tray */
+.tray-slider {
+  width: 100%;
+  margin-top: var(--sp-3);
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-raised);
+  outline: none;
+}
+.tray-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--arch-blue);
+  cursor: pointer;
+  box-shadow: 0 0 6px var(--arch-blue-glow);
+}
+
+/* Notification dot on tray icons */
+.tray-icon.has-notif { position: relative; }
+.tray-icon.has-notif::before {
+  content: '';
+  position: absolute;
+  top: 1px; right: 1px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--err-red);
+  border: 1px solid var(--bg-void);
+}
+
+/* File preview richcard */
+.file-richcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+.frc-header { display: flex; align-items: center; gap: var(--sp-3); }
+.frc-icon { font-size: 32px; }
+.frc-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.frc-type { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); }
+.frc-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.frc-tags { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
+.frc-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--arch-blue-subtle);
+  border: 1px solid var(--glass-border);
+  color: var(--arch-blue);
+  font-family: var(--font-mono);
+}
+.frc-actions { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); }
+.frc-btn {
+  padding: 6px var(--sp-4);
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: all var(--t-fast);
+  font-family: var(--font-ui);
+}
+.frc-btn.primary { background: var(--arch-blue); color: #fff; border-color: var(--arch-blue); }
+.frc-btn.primary:hover { background: var(--arch-blue-dim); }
+.frc-btn.ghost { background: none; color: var(--text-muted); }
+.frc-btn.ghost:hover { background: var(--arch-blue-subtle); color: var(--text-primary); border-color: var(--arch-blue); }
+
+/* Settings panels hidden/shown */
+.settings-panel { display: none; }
+.settings-panel.active { display: block; }
+
+/* About OS panel */
+.about-os-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3) var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.aog-key { color: var(--text-muted); }
+.aog-val { color: var(--text-primary); }
+
+/* Konami indicator */
+#konami-hint {
+  position: fixed;
+  bottom: var(--sp-3);
+  right: var(--sp-3);
+  font-size: 9px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+  z-index: 9999;
+}
+#konami-hint.show { opacity: 1; }
